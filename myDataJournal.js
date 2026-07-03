@@ -69,6 +69,45 @@ function mostFrequentMood(weekData) {
   return [maxMood, maxMoodCount];
 }
 
+// This one was hard. I left in old code of getting the sum of the low caffeine too in case it can be used for something
+// I go through the weekData db and add up the sum of the focus when there is "high" caffeine.
+// In the same for loop i also add up the total focusLevels.
+// Then i do an avg of the sum of focus when high caffeine by how many days there were for it
+// And i do focusLevel avg by all the weekData objects since focus wasnt conditional.
+// Finally compare the focus average of high caffeine with the overall focus average calculated above
+// 
+function correlateCaffeineToFocus() {
+  let sumOfFocusOfHighCaffeine = 0;
+  let numOfHighCaffeineDays = 0;
+
+  let sumOfFocusOfLowCaffeine = 0;
+  let numOfLowCaffeineDays = 0;
+
+  let sumOfFocus = 0;
+
+  for (oneDay of weekData) {
+    // Picking a number (2) roughly in the middle
+    if (oneDay.caffeineIntake > 2) {
+      sumOfFocusOfHighCaffeine += oneDay.focusLevel;      
+    } else {
+      sumOfFocusOfLowCaffeine += oneDay.focusLevel;
+    }
+
+    sumOfFocus += oneDay.focusLevel;
+  }
+
+  let focusAvg = sumOfFocus / weekData.length;
+  
+  let avgHighCaffeine = sumOfFocusOfHighCaffeine / numOfHighCaffeineDays;
+  let avgLowCaffeine = sumOfFocusOfLowCaffeine / numOfLowCaffeineDays;
+  
+  if (focusAvg >= avgHighCaffeine) {
+    return "Yes! More caffeine correlates to better focus.";
+  } else {
+    return "Nope! More caffeine does not mean better focus.";
+  }
+}
+
 
 console.log(findHighestScreenTime(weekData));
 console.log(averageSleep(weekData));
