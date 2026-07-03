@@ -42,3 +42,34 @@ function averageSleep(weekData) {
   }
   return sum / weekData.length;
 }
+
+
+// we were shown the strategy to this before when shown we can check for the key by doing a falsey `!moodCount[currMood]` technique
+function mostFrequentMood(weekData) {
+  const moodCount = {};
+
+  for (let oneDay of weekData) {
+    const currMood = oneDay.mood;
+    if (!moodCount[currMood]) {
+      moodCount[currMood] = 1;
+    } else {
+      moodCount[currMood] += 1;
+    }
+  }
+
+  let maxMoodCount = 0;
+  let maxMood = "";
+  for (let aMood in moodCount) {
+    if (moodCount[aMood] > maxMoodCount) {
+      maxMoodCount = moodCount[aMood];
+      maxMood = aMood;
+    }
+  }
+
+  return [maxMood, maxMoodCount];
+}
+
+
+console.log(findHighestScreenTime(weekData));
+console.log(averageSleep(weekData));
+console.log(mostFrequentMood(weekData));
