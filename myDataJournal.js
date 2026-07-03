@@ -19,3 +19,26 @@ const weekData = [
 
 // Is more caffeine helping?
 // Caffeine always helps in first part of the day to wake up but otherwise I doubt there is any consistency.
+
+
+// STEP 4: Build Discovery Functions
+function findHighestScreenTime(weekData) {
+  let maxTime = 0;
+  let maxDay = '';
+  for (let oneDay of weekData) {
+    if (oneDay.screenTime > maxTime) {
+      maxTime = oneDay.screenTime;
+      maxDay = oneDay.day;
+    }
+  }
+  return [maxDay, maxTime];
+}
+
+
+function averageSleep(weekData) {
+  let sum = 0
+  for (let oneDay of weekData) {
+    sum += oneDay.sleepHours;
+  }
+  return sum / weekData.length;
+}
