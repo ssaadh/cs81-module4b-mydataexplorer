@@ -1,3 +1,5 @@
+// Github url: https://github.com/ssaadh/cs81-module4b-mydataexplorer
+
 // STEP 2: My Weekly Journal Data
 const weekData = [
   { day: "Monday", sleepHours: 7.5, screenTime: 4.5, mood: "productive", caffeineIntake: 2, focusLevel: 8 },
