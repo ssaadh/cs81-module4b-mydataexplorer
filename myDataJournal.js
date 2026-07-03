@@ -19,5 +19,3 @@ const weekData = [
 
 // Is more caffeine helping?
 // Caffeine always helps in first part of the day to wake up but otherwise I doubt there is any consistency.
-
-
